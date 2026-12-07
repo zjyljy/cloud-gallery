@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>云端美术馆 · 交互式 3D 虚拟展厅</title>
+  <meta name="description" content="基于 WebGL / Three.js 与手写 GLSL 着色器的交互式 3D 虚拟展厅，支持第一人称漫游、展品交互与背景音乐。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23253a52'/%3E%3Ccircle cx='16' cy='15' r='6.5' fill='%23ffd97a'/%3E%3Crect x='8' y='24' width='16' height='3' rx='1.5' fill='%234a86c8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- 加载遮罩 -->
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-title">云端美术馆</div>
+      <div class="loader-bar"><i id="loader-progress"></i></div>
+      <div class="loader-tip" id="loader-tip">正在加载展厅资源…</div>
+    </div>
+  </div>
+
+  <header id="title-bar">
+    <h1>云端美术馆</h1>
+    <span class="subtitle">交互式 3D 虚拟展厅 · WebGL / Three.js / GLSL</span>
+  </header>
+
+  <aside id="control-panel">
+    <h2>控制面板</h2>
+
+    <div class="control-group">
+      <label for="light-slider">展厅亮度</label>
+      <input id="light-slider" type="range" min="0" max="2" step="0.1" value="1" />
+    </div>
+
+    <div class="control-group">
+      <button id="day-night-btn">切换夜晚模式</button>
+      <button id="bgm-btn">开启背景音乐</button>
+      <button id="reset-btn">回到入口</button>
+    </div>
+
+    <div class="control-group tips">
+      <h3>操作说明</h3>
+      <ul>
+        <li>点击画面进入展厅（鼠标锁定）</li>
+        <li><b>W A S D</b> 前后左右移动</li>
+        <li>按住 <b>Shift</b> 加速行走</li>
+        <li>移动鼠标转动视角</li>
+        <li>穿过右侧门洞进入第二展区</li>
+        <li>准星对准展品会高亮，<b>左键点击</b>查看详情</li>
+        <li>按 <b>ESC</b> 释放鼠标</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- 展品详情 -->
+  <section id="info-panel" class="hidden">
+    <button id="close-info" aria-label="关闭">×</button>
+    <div id="info-tag" class="info-tag">展品</div>
+    <h2 id="info-title">展品名称</h2>
+    <div id="info-visual" class="info-visual"></div>
+    <p id="info-desc">展品介绍</p>
+  </section>
+
+  <div id="crosshair"></div>
+  <div id="lock-hint">
+    <span class="lh-main">点击画面开始参观</span>
+    <span class="lh-sub">W A S D 移动 · 鼠标转向 · Shift 加速 · ESC 退出</span>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
